@@ -15,6 +15,7 @@
     ./theming.nix
     ./hardware-configuration.nix
     ./home-manager.nix
+    ./spicetify.nix
   ];
 
   nixpkgs.config.allowUnfree = true;
@@ -117,6 +118,7 @@
     gimp
     gnome-boxes
     gnome-calendar
+    gnome-online-accounts-gtk
     gnome-disk-utility
     gnome-keyring
     google-chrome
@@ -152,6 +154,7 @@
     wget
     curl
     vscode
+    killall
 
     # Dev
     nixd
@@ -179,6 +182,8 @@
     swaylock.enableGnomeKeyring = true;
     sddm.enableGnomeKeyring = true;
   };
+  services.gnome.gnome-online-accounts.enable = true;
+  services.accounts-daemon.enable = true; 
 
   programs.sway = {
     enable = true;

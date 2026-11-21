@@ -9,8 +9,12 @@
   inputs.sysc-greet.url = "github:Nomadcxx/sysc-greet";
   inputs.sysc-greet.inputs.nixpkgs.follows = "nixpkgs";
 
+  inputs.spicetify-nix.url = "github:Gerg-L/spicetify-nix";
+  inputs.spicetify-nix.inputs.nixpkgs.follows = "nixpkgs";
+
+
   inputs.stylix.url = "github:nix-community/stylix";
-  inputs.stylix.inputs.nixpkgs.follows = "nixpkgs"; # Ensures we only have one nixpkgs, instead of using the one from stylix
+  inputs.stylix.inputs.nixpkgs.follows = "nixpkgs";
 
   outputs =
     inputs@{ nixpkgs, sysc-greet, ... }:
