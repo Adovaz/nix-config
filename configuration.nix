@@ -2,20 +2,27 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ inputs, config, lib, pkgs, ... }:
+{
+  inputs,
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./theming.nix
-      ./hardware-configuration.nix
-    ];
-
-  
+  imports = [
+    ./theming.nix
+    ./hardware-configuration.nix
+    ./home-manager.nix
+  ];
 
   nixpkgs.config.allowUnfree = true;
   nix = {
-    settings.experimental-features = [ "nix-command" "flakes" ];
+    settings.experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
     gc.automatic = true;
     optimise.automatic = true;
   };
@@ -63,14 +70,17 @@
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.avery = {
     isNormalUser = true;
-    extraGroups = [ "networkmanager" "wheel" ]; # Enable ‘sudo’ for the user.
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+    ]; # Enable ‘sudo’ for the user.
     shell = pkgs.fish;
   };
 
   programs.firefox.enable = true;
   programs.fish.enable = true;
 
-  fonts.packages = with pkgs; [ 
+  fonts.packages = with pkgs; [
     # Fonts & Styles
     nerd-fonts.jetbrains-mono
     font-awesome
@@ -80,7 +90,7 @@
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
-    # Stuff for Sway
+    # Sway
     adwaita-icon-theme
     papirus-icon-theme
     micro
@@ -97,7 +107,8 @@
     swayosd
     wev
     wl-color-picker
-    # wmenu
+    wiremix
+    wifitui
 
     # Productivity
     jabref
@@ -142,22 +153,25 @@
     curl
     vscode
 
-    # Dev tool stuff
+    # Dev
     nixd
     nixfmt
   ];
 
   xdg.portal.enable = true;
-  xdg.portal.extraPortals = with pkgs; [ xdg-desktop-portal-wlr xdg-desktop-portal-gtk ]; 
+  xdg.portal.extraPortals = with pkgs; [
+    xdg-desktop-portal-wlr
+    xdg-desktop-portal-gtk
+  ];
   zramSwap.enable = true;
 
   programs.steam.enable = true;
   programs.git.enable = true;
   services.syncthing.enable = true;
 
-  services.displayManager.sddm = {
+  services.sysc-greet = {
     enable = true;
-    wayland.enable = true;
+    compositor = "sway";
   };
 
   services.gnome.gnome-keyring.enable = true;
@@ -215,4 +229,3 @@
   system.stateVersion = "26.11"; # Did you read the comment?
 
 }
-
