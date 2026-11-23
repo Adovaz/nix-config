@@ -150,7 +150,7 @@
     };
     };
   };
-  catppuccin.rofi.enable = true;
+  
   zramSwap.enable = true;
 
   programs.steam.enable = true;
