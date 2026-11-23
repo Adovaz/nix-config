@@ -1,7 +1,29 @@
 { pkgs, ... }: {
   # Per-user packages go here...
   home.packages = with pkgs; [
+    # Productivity
+    jabref
+    baobab
+    blender
+    gimp
+    gnome-boxes
+    gnome-calendar
+    gnome-online-accounts-gtk
+    gnome-keyring
+    google-chrome
+    libreoffice-qt
+    hunspell
+    hunspellDicts.en_AU-large
+    geary
+    texliveFull
+    vscode
     zoom-us
+
+    # Social / Media
+    signal-desktop
+    spotify
+    stremio-linux-shell
+    vesktop
   ];
   
   home.username = "avery";
@@ -12,7 +34,6 @@
     user.email = "avery@zavoda.nz";
     init.defaultBranch = "main";
   };
-
   home.backupFileExtension = "bak";
 
   # This value determines the Home Manager release that your

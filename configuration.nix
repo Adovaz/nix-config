@@ -62,6 +62,7 @@
   # OR
   services.pipewire = {
     enable = true;
+    alsa.enable = true;
     pulse.enable = true;
   };
 
@@ -80,6 +81,7 @@
 
   programs.firefox.enable = true;
   programs.fish.enable = true;
+
 
   fonts.packages = with pkgs; [
     # Fonts & Styles
@@ -104,39 +106,17 @@
     waybar
     grim
     slurp
-    thunar
     swayosd
     wev
     wl-color-picker
     wiremix
     wifitui
-
-    # Productivity
-    jabref
-    baobab
-    blender
-    gimp
-    gnome-boxes
-    gnome-calendar
-    gnome-online-accounts-gtk
-    gnome-disk-utility
-    gnome-keyring
-    google-chrome
-    libreoffice-qt
-    hunspell
-    hunspellDicts.en_AU-large
-    geary
-    texliveFull
-    vscode
-
-    # Social / Media
-    signal-desktop
-    spotify
-    stremio-linux-shell
-    vesktop
+    file-roller
 
     # Utilities
     easyeffects
+    epson-escpr
+    epson-escpr2
     spicetify-cli
     system-config-printer
     simple-scan
@@ -160,12 +140,17 @@
     nixd
     nixfmt
   ];
-
-  xdg.portal.enable = true;
-  xdg.portal.extraPortals = with pkgs; [
-    xdg-desktop-portal-wlr
-    xdg-desktop-portal-gtk
-  ];
+  xdg.portal = {
+    enable = true;
+    wlr.enable = true;
+    wlr.settings = {
+    screencast = {
+    chooser_type = "dmenu";
+    chooser_cmd = "${pkgs.rofi}/bin/rofi -dmenu -p 'Select monitor'";
+    };
+    };
+  };
+  catppuccin.rofi.enable = true;
   zramSwap.enable = true;
 
   programs.steam.enable = true;
@@ -175,6 +160,14 @@
   services.sysc-greet = {
     enable = true;
     compositor = "sway";
+  };
+
+  programs.thunar = {
+    enable = true;
+    plugins = with pkgs; [
+    thunar-archive-plugin # Requires an Archive manager like file-roller, ark, etc
+    thunar-volman
+    ];
   };
 
   services.gnome.gnome-keyring.enable = true;
