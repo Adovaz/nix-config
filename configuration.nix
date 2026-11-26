@@ -112,6 +112,7 @@
     wiremix
     wifitui
     file-roller
+    autotiling
 
     # Utilities
     easyeffects
@@ -156,6 +157,7 @@
   programs.steam.enable = true;
   programs.git.enable = true;
   services.syncthing.enable = true;
+  services.udisks2.enable = true;
 
   services.sysc-greet = {
     enable = true;

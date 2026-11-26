@@ -34,6 +34,19 @@
     user.email = "avery@zavoda.nz";
     init.defaultBranch = "main";
   };
+
+  services.udiskie = {
+    enable = true;
+    settings = {
+        # workaround for
+        # https://github.com/nix-community/home-manager/issues/632
+        program_options = {
+            # replace with your favorite file manager
+            file_manager = "${pkgs.thunar}/bin/thunar";
+        };
+    };
+};
+
   home.backupFileExtension = "bak";
 
   # This value determines the Home Manager release that your
