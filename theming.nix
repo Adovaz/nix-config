@@ -3,6 +3,7 @@
 
   stylix.enable = true;
   stylix.autoEnable = true;
+  stylix.polarity = "dark";
   stylix.base16Scheme = "${pkgs.base24-schemes}/share/themes/catppuccin-macchiato.yaml";
   stylix.fonts = {
     serif = {
@@ -25,7 +26,8 @@
       name = "Noto Color Emoji";
     };
   };
-    programs.dconf.profiles.user.databases = [{
+
+  programs.dconf.profiles.user.databases = [{
     settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
   }];
 }
