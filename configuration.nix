@@ -56,10 +56,10 @@
 
   # Enable CUPS to print documents.
   services.printing.enable = true;
-  services.printing.drivers = [ 
+  services.printing.drivers = [
     pkgs.epson-escpr2
     pkgs.epson-escpr
- ];
+  ];
 
   # Enable sound.
   # services.pulseaudio.enable = true;
@@ -85,7 +85,6 @@
 
   programs.firefox.enable = true;
   programs.fish.enable = true;
-
 
   fonts.packages = with pkgs; [
     # Fonts & Styles
@@ -122,7 +121,6 @@
     easyeffects
     epson-escpr
     epson-escpr2
-    spicetify-cli
     system-config-printer
     simple-scan
     seahorse
@@ -149,13 +147,13 @@
     enable = true;
     wlr.enable = true;
     wlr.settings = {
-    screencast = {
-    chooser_type = "dmenu";
-    chooser_cmd = "${pkgs.rofi}/bin/rofi -dmenu -p 'Select monitor'";
-    };
+      screencast = {
+        chooser_type = "dmenu";
+        chooser_cmd = "${pkgs.rofi}/bin/rofi -dmenu -theme ~/.config/rofi/launchers/dmenu.rasi -p 'Select monitor'";
+      };
     };
   };
-  
+
   zramSwap.enable = true;
 
   programs.steam.enable = true;
@@ -171,8 +169,8 @@
   programs.thunar = {
     enable = true;
     plugins = with pkgs; [
-    thunar-archive-plugin # Requires an Archive manager like file-roller, ark, etc
-    thunar-volman
+      thunar-archive-plugin # Requires an Archive manager like file-roller, ark, etc
+      thunar-volman
     ];
   };
 
@@ -182,7 +180,7 @@
     sddm.enableGnomeKeyring = true;
   };
   services.gnome.gnome-online-accounts.enable = true;
-  services.accounts-daemon.enable = true; 
+  services.accounts-daemon.enable = true;
 
   programs.sway = {
     enable = true;

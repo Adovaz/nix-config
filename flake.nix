@@ -12,7 +12,6 @@
   inputs.spicetify-nix.url = "github:Gerg-L/spicetify-nix";
   inputs.spicetify-nix.inputs.nixpkgs.follows = "nixpkgs";
 
-
   inputs.stylix.url = "github:nix-community/stylix";
   inputs.stylix.inputs.nixpkgs.follows = "nixpkgs";
 
