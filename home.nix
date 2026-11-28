@@ -45,7 +45,9 @@
             file_manager = "${pkgs.thunar}/bin/thunar";
         };
     };
-};
+  };
+
+  dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
 
   home.backupFileExtension = "bak";
 
