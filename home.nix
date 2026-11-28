@@ -3,11 +3,8 @@
   home.packages = with pkgs; [
     # Productivity
     jabref
-    baobab
-    blender
     gimp
     gnome-boxes
-    gnome-calendar
     gnome-online-accounts-gtk
     gnome-keyring
     google-chrome
