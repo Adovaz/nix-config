@@ -45,6 +45,8 @@
 
   dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
 
+  wayland.windowManager.sway.systemd.variables = ["--all"];
+  
   home.backupFileExtension = "bak";
 
   # This value determines the Home Manager release that your

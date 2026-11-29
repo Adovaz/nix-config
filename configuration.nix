@@ -16,6 +16,7 @@
     ./hardware-configuration.nix
     ./home-manager.nix
     ./spicetify.nix
+    ./pipewire.nix
   ];
 
   nixpkgs.config.allowUnfree = true;
@@ -47,6 +48,9 @@
   # Select internationalisation properties.
   i18n.defaultLocale = "en_NZ.UTF-8";
 
+  # Enable Swap
+  zramSwap.enable = true;
+
   # Enable the X11 windowing system.
   # services.xserver.enable = true;
 
@@ -60,15 +64,6 @@
     pkgs.epson-escpr2
     pkgs.epson-escpr
   ];
-
-  # Enable sound.
-  # services.pulseaudio.enable = true;
-  # OR
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    pulse.enable = true;
-  };
 
   # Enable touchpad support (enabled default in most desktopManager).
   # services.libinput.enable = true;
@@ -143,6 +138,8 @@
     nixd
     nixfmt
   ];
+
+  # Screensharing
   xdg.portal = {
     enable = true;
     wlr.enable = true;
@@ -154,12 +151,11 @@
     };
   };
 
-  zramSwap.enable = true;
-
-  programs.steam.enable = true;
-  programs.git.enable = true;
-  services.syncthing.enable = true;
-  services.udisks2.enable = true;
+  # Sway
+  programs.sway = {
+    enable = true;
+    wrapperFeatures.gtk = true;
+  };
 
   services.sysc-greet = {
     enable = true;
@@ -174,18 +170,19 @@
     ];
   };
 
+  programs.steam.enable = true;
+  programs.git.enable = true;
+  services.syncthing.enable = true;
+  services.udisks2.enable = true;
+
+  # Security and polkit
+  security.polkit.enable = true;
   services.gnome.gnome-keyring.enable = true;
   security.pam.services = {
     swaylock.enableGnomeKeyring = true;
-    sddm.enableGnomeKeyring = true;
   };
   services.gnome.gnome-online-accounts.enable = true;
   services.accounts-daemon.enable = true;
-
-  programs.sway = {
-    enable = true;
-    wrapperFeatures.gtk = true;
-  };
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
