@@ -4,11 +4,15 @@ let
 in
 {
   flake.modules.nixos.common = { ... }: {
-    imports = attrValues {
+    imports = builtins.attrValues {
       inherit (self.modules.nixos)
         nix
         nixpkgs
         zram
+        locale
+        printing
+        security
+        sound
         ;
     };
 

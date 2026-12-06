@@ -12,10 +12,24 @@
 
     environment.systemPackages = {
       inherit (pkgs)
-        adwaita-icon-theme
-        papirus-icon-theme
-        wl-clipboard
-        autotiling
+        micro
+        mako
+        catppuccin
+        kitty
+        rofi
+        rofi-power-menu
+        waybar
+        grim
+        slurp
+        brightnessctl
+        swayosd
+        bluetui
+        wev
+        btop
+        wl-color-picker
+        wiremix
+        wifitui
+        file-roller
         font-awesome
         noto-fonts-color-emoji
         ;
@@ -23,14 +37,6 @@
         jetbrains-mono
         ;
     };
-
-    # fonts.packages = builtins.attrValues {
-    #  inherit (pkgs)
-    #     nerd-fonts.jetbrains-mono
-    #     font-awesome
-    #     noto-fonts-color-emoji
-    #     ;
-    # };
 
     # Screensharing
     xdg.portal = {
@@ -54,6 +60,5 @@
 
     services.udisks2.enable = true;
 
-    home-manager.sharedModules = [ self.modules.homeManager.sway ];
   };
 }

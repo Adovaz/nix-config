@@ -1,6 +1,6 @@
 {
   flake.modules.homeManager.develop = { pkgs, ... }: {
-    environment.systemPackages = {
+    home.packages = builtins.attrValues {
       inherit (pkgs)
         vscode
         nixd
@@ -8,4 +8,6 @@
         gnome-boxes
         ;
     };
+    programs.git.enable = true;
+  };
 }

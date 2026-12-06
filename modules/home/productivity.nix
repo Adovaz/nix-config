@@ -1,6 +1,6 @@
 {
   flake.modules.homeManager.productivity = { pkgs, ... }: {
-    environment.systemPackages = {
+    home.packages = builtins.attrValues {
       inherit (pkgs)
         gimp
         jabref
@@ -9,10 +9,13 @@
         google-chrome
         libreoffice-qt
         hunspell
-        hunspellDicts.en_AU-large
         geary
         texliveFull
         zoom-us
         ;
+      inherit (pkgs.hunspellDicts)
+        en_AU-large
+        ;
     };
+  };
 }

@@ -38,27 +38,8 @@
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
     # Sway
-    micro
-    mako
-    catppuccin
-    kitty
-    rofi
-    rofi-power-menu
-    waybar
-    grim
-    slurp
-    swayosd
-    wev
-    wl-color-picker
-    wiremix
-    wifitui
-    file-roller
-
     # Utilities
     easyeffects
-    epson-escpr
-    epson-escpr2
-    system-config-printer
     simple-scan
     seahorse
     pwvucontrol
@@ -73,7 +54,6 @@
     mtr
     wget
     curl
-    vscode
     killall
 
     # Dev
@@ -93,7 +73,6 @@
 
 
   programs.steam.enable = true;
-  programs.git.enable = true;
   services.syncthing.enable = true;
 
 

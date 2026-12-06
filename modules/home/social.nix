@@ -1,10 +1,11 @@
 {
   flake.modules.homeManager.social = { pkgs, ... }: {
-    environment.systemPackages = {
+    home.packages = builtins.attrValues {
       inherit (pkgs)
         signal-desktop
         stremio-linux-shell
         vesktop
         ;
     };
+  };
 }
