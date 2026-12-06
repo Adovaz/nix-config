@@ -1,19 +1,29 @@
 {
   description = "foxtop nix config";
 
-  inputs.nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
+  inputs = {
+    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
 
-  inputs.home-manager.url = "github:nix-community/home-manager";
-  inputs.home-manager.inputs.nixpkgs.follows = "nixpkgs";
+    home-manager = {
+      url = "github:nix-community/home-manager/release-26.11";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
-  inputs.sysc-greet.url = "github:Nomadcxx/sysc-greet";
-  inputs.sysc-greet.inputs.nixpkgs.follows = "nixpkgs";
+    sysc-greet = {
+      url = "github:Nomadcxx/sysc-greet";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
-  inputs.spicetify-nix.url = "github:Gerg-L/spicetify-nix";
-  inputs.spicetify-nix.inputs.nixpkgs.follows = "nixpkgs";
+    spicetify-nix = {
+      url = "github:Gerg-L/spicetify-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
-  inputs.stylix.url = "github:nix-community/stylix";
-  inputs.stylix.inputs.nixpkgs.follows = "nixpkgs";
+    stylix = { 
+      url = "github:nix-community/stylix/release-26.11";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+  };
 
   outputs =
     inputs@{ nixpkgs, sysc-greet, ... }:
