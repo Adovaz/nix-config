@@ -18,37 +18,6 @@
     ./pipewire.nix
   ];
 
-  nixpkgs.config.allowUnfree = true;
-  nix = {
-    settings.experimental-features = [
-      "nix-command"
-      "flakes"
-    ];
-    gc.automatic = true;
-    optimise.automatic = true;
-  };
-
-  # Use the systemd-boot EFI boot loader.
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
-
-  networking.hostName = "foxtop"; # Define your hostname.
-
-  # Configure network connections interactively with nmcli or nmtui.
-  networking.networkmanager.enable = true;
-
-  # Set your time zone.
-  time.timeZone = "Pacific/Auckland";
-
-  # Configure network proxy if necessary
-  # networking.proxy.default = "http://user:password@proxy:port/";
-  # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
-
-  # Select internationalisation properties.
-  i18n.defaultLocale = "en_NZ.UTF-8";
-
-  # Enable Swap
-  zramSwap.enable = true;
 
   # Enable the X11 windowing system.
   # services.xserver.enable = true;
@@ -57,12 +26,6 @@
   services.xserver.xkb.layout = "mi,us";
   services.xserver.xkb.options = "grp:alt_shift_toggle";
 
-  # Enable CUPS to print documents.
-  services.printing.enable = true;
-  services.printing.drivers = [
-    pkgs.epson-escpr2
-    pkgs.epson-escpr
-  ];
 
   # Enable touchpad support (enabled default in most desktopManager).
   # services.libinput.enable = true;
@@ -91,10 +54,7 @@
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
     # Sway
-    adwaita-icon-theme
-    papirus-icon-theme
     micro
-    wl-clipboard
     mako
     catppuccin
     kitty
@@ -109,7 +69,6 @@
     wiremix
     wifitui
     file-roller
-    autotiling
 
     # Utilities
     easyeffects
@@ -138,50 +97,22 @@
     nixfmt
   ];
 
-  # Screensharing
-  xdg.portal = {
-    enable = true;
-    wlr.enable = true;
-    wlr.settings = {
-      screencast = {
-        chooser_type = "dmenu";
-        chooser_cmd = "${pkgs.rofi}/bin/rofi -dmenu -theme ~/.config/rofi/launchers/dmenu.rasi -p 'Select monitor'";
-      };
-    };
-  };
 
-  # Sway
-  programs.sway = {
-    enable = true;
-    wrapperFeatures.gtk = true;
-  };
+
+
 
   services.sysc-greet = {
     enable = true;
     compositor = "sway";
   };
 
-  programs.thunar = {
-    enable = true;
-    plugins = with pkgs; [
-      thunar-archive-plugin # Requires an Archive manager like file-roller, ark, etc
-      thunar-volman
-    ];
-  };
+
 
   programs.steam.enable = true;
   programs.git.enable = true;
   services.syncthing.enable = true;
-  services.udisks2.enable = true;
 
-  # Security and polkit
-  security.polkit.enable = true;
-  services.gnome.gnome-keyring.enable = true;
-  security.pam.services = {
-    swaylock.enableGnomeKeyring = true;
-  };
-  services.gnome.gnome-online-accounts.enable = true;
-  services.accounts-daemon.enable = true;
+
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.

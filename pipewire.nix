@@ -1,4 +1,4 @@
-{ inputs, pkgs, ... }: {
+{ inputs, ... }: {
   # Enable sound.
   # services.pulseaudio.enable = true;
   # OR
