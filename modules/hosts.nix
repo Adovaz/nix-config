@@ -20,5 +20,6 @@ in
 {
   flake.nixosConfigurations = mkHosts {
     foxtop = self.modules.nixos.foxtop;
+    foxbook = self.modules.nixos.foxbook;
   };
 }

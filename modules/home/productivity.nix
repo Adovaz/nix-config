@@ -5,7 +5,6 @@
         gimp
         jabref
         gnome-online-accounts-gtk
-        gnome-keyring
         google-chrome
         libreoffice-qt
         hunspell
