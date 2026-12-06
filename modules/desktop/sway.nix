@@ -10,7 +10,7 @@
       wrapperFeatures.gtk = true;
     };
 
-    environment.systemPackages = {
+    environment.systemPackages = builtins.attrValues {
       inherit (pkgs)
         micro
         mako

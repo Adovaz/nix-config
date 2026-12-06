@@ -1,8 +1,8 @@
 {
   flake.modules.nixos.printing = { pkgs, ... }: {
     environment.systemPackages = [
-      pkgs.system-config-printer
-      pkgs.simple-scan
+        pkgs.system-config-printer
+        pkgs.simple-scan
     ];
 
     services.printing = {
