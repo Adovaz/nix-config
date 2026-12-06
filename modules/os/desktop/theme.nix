@@ -1,4 +1,6 @@
-{ inputs, pkgs, ... }: {
+{ 
+  flake.modules.homeManager.theme = {inputs, pkgs, ... }: {
+  
   imports = [ inputs.stylix.nixosModules.stylix ];
 
   stylix.enable = true;

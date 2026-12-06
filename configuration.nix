@@ -12,7 +12,6 @@
 
 {
   imports = [
-    ./theming.nix
     ./hardware-configuration.nix
     ./home-manager.nix
     ./spicetify.nix
