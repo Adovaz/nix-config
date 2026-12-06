@@ -10,7 +10,7 @@
       wrapperFeatures.gtk = true;
     };
 
-    environment.systemPackages = builtins.attrValues {
+    environment.systemPackages = {
       inherit (pkgs)
         adwaita-icon-theme
         papirus-icon-theme

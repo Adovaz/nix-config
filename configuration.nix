@@ -30,25 +30,9 @@
   # Enable touchpad support (enabled default in most desktopManager).
   # services.libinput.enable = true;
 
-  # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users.avery = {
-    isNormalUser = true;
-    extraGroups = [
-      "networkmanager"
-      "wheel"
-    ]; # Enable ‘sudo’ for the user.
-    shell = pkgs.fish;
-  };
-
   programs.firefox.enable = true;
   programs.fish.enable = true;
 
-  fonts.packages = with pkgs; [
-    # Fonts & Styles
-    nerd-fonts.jetbrains-mono
-    font-awesome
-    noto-fonts-color-emoji
-  ];
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).

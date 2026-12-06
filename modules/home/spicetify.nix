@@ -1,4 +1,5 @@
-{ inputs, pkgs, ... }: {
+{
+  flake.modules.homeManager.spicetify = { inputs, pkgs, ... }: {
   imports = [ inputs.spicetify-nix.nixosModules.default ];
 
   programs.spicetify =
@@ -8,4 +9,5 @@
     {
       enable = true;
     };
+  };
 }
