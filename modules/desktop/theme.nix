@@ -1,5 +1,5 @@
 { self, inputs, ... }: { 
-  flake.modules.homeManager.theme = { pkgs, ... }: {
+  flake.modules.nixos.theme = { pkgs, ... }: {
   
     imports = [ inputs.stylix.nixosModules.stylix ];
 

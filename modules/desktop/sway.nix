@@ -12,6 +12,9 @@
 
     environment.systemPackages = builtins.attrValues {
       inherit (pkgs)
+        papirus-icon-theme
+        catppuccin-papirus-folders
+        adwaita-icon-theme
         micro
         mako
         catppuccin

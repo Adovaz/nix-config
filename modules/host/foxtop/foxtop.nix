@@ -12,6 +12,8 @@
             boot
             avery
             sway
+            theme
+            games
             common
             home-manager
             ;

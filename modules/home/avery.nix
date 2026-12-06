@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+{ self, ... }: {
   flake.modules.homeManager.avery = { pkgs, ... }: {
 
   home.username = "avery";
@@ -8,6 +8,16 @@
     user.name = "Avery Zavoda";
     user.email = "avery@zavoda.nz";
     init.defaultBranch = "main";
+  };
+
+  imports = builtins.attrValues {
+    inherit (self.modules.homeManager)
+      develop
+      productivity
+      social
+      spicetify
+      utilities
+      ;
   };
 
   services.udiskie = {
