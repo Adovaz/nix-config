@@ -14,7 +14,7 @@
       };
       sansSerif = {
         package = pkgs.jetbrains-mono;
-        name = "JetBrains Mono ";
+        name = "JetBrains Mono";
       };
       monospace = {
         package = pkgs.jetbrains-mono;

@@ -10,9 +10,19 @@
       wrapperFeatures.gtk = true;
     };
 
-    environment.systemPackages = builtins.attrValues {
+    fonts.packages = builtins.attrValues {
       inherit (pkgs)
-        papirus-icon-theme
+        font-awesome
+        noto-fonts-color-emoji
+        ;
+      inherit (pkgs.nerd-fonts)
+        jetbrains-mono
+        ;
+    };
+
+    environment.systemPackages = builtins.attrValues {
+      
+      inherit (pkgs)
         catppuccin-papirus-folders
         adwaita-icon-theme
         micro
@@ -33,11 +43,6 @@
         wiremix
         wifitui
         file-roller
-        font-awesome
-        noto-fonts-color-emoji
-        ;
-      inherit (pkgs.nerd-fonts)
-        jetbrains-mono
         ;
     };
 
