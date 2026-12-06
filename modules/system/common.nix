@@ -13,7 +13,12 @@ in
         printing
         security
         sound
+        keymap
         ;
+    };
+    services.sysc-greet = {
+      enable = true;
+      compositor = "sway";
     };
 
     programs.nix-ld.enable = true;

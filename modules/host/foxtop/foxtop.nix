@@ -1,8 +1,7 @@
-{ self, ... }: {
+{ self, inputs, ... }: {
   flake.modules.nixos.foxtop =
     {
       lib,
-      inputs,
       config,
       ...
     }:
@@ -19,8 +18,6 @@
         } ++ [
           inputs.sysc-greet.nixosModules.default
         ];
-
-      home-manager.sharedModules = [ self.modules.homeManager.sway ];
 
       home-manager.users.avery = self.modules.homeManager.avery;
 

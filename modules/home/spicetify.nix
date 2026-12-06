@@ -1,5 +1,5 @@
-{
-  flake.modules.homeManager.spicetify = { inputs, pkgs, ... }: {
+{ self, inputs, ... }: {
+  flake.modules.homeManager.spicetify = { pkgs, ... }: {
   imports = [ inputs.spicetify-nix.nixosModules.default ];
 
   programs.spicetify =

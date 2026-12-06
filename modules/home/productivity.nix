@@ -17,5 +17,7 @@
         en_AU-large
         ;
     };
+    services.syncthing.enable = true;
+    programs.firefox.enable = true;
   };
 }
