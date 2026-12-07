@@ -39,6 +39,8 @@
         brightnessctl
         swayosd
         bluetui
+        fastfetch
+        hyfetch
         wev
         btop
         wl-color-picker

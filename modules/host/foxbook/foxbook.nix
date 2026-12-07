@@ -11,6 +11,7 @@
           inherit (self.modules.nixos)
             boot
             avery
+            hyprland
             sway
             theme
             common
