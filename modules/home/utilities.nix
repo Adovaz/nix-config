@@ -8,13 +8,12 @@
         pwvucontrol
         qbittorrent
         btdu
-        fastfetch
-        hyfetch
         htop
         mtr
         wget
         curl
         killall
+        usbutils
         ;
     };
   };

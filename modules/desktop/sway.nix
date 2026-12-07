@@ -21,7 +21,7 @@
     };
 
     environment.systemPackages = builtins.attrValues {
-      
+
       inherit (pkgs)
         catppuccin-papirus-folders
         adwaita-icon-theme
@@ -38,11 +38,14 @@
         swayosd
         bluetui
         wev
+        autotiling
         btop
         wl-color-picker
         wiremix
         wifitui
         file-roller
+        fastfetch
+        hyfetch
         ;
     };
 
