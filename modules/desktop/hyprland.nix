@@ -28,6 +28,8 @@
         adwaita-icon-theme
         micro
         swaybg
+        hyprlock
+        hypridle
         mako
         catppuccin
         kitty
